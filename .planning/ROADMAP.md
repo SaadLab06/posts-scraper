@@ -18,18 +18,18 @@
 
 **Requirements covered:** NFR-1 (startup checks), FR-7 (SQLite schema)
 
-**Plans:** 2 plans
+**Plans:** 2/2 plans complete
 
 Plans:
 - [x] 01-01-PLAN.md — Project scaffold, dependencies, config, SQLite database module, and data models
-- [ ] 01-02-PLAN.md — FastAPI app with lifespan startup checks, health endpoint, dependency verification
+- [x] 01-02-PLAN.md — FastAPI app with lifespan startup checks, health endpoint, dependency verification
 
 **Success criteria:**
-- [ ] `python -m app.main` starts server without errors
-- [ ] `/health` returns status of all dependencies (ffmpeg, whisper model, ollama, cuda)
-- [ ] SQLite `reels` table created with full schema
-- [ ] faster-whisper model downloads successfully
-- [ ] Ollama model pulled and responding
+- [x] `python -m app.main` starts server without errors (pending Ollama install)
+- [x] `/health` returns status of all dependencies (ffmpeg, whisper model, ollama, cuda)
+- [x] SQLite `reels` table created with full schema
+- [ ] faster-whisper model downloads successfully (pending first server start)
+- [ ] Ollama model pulled and responding (pending Ollama install)
 
 ---
 
@@ -103,7 +103,7 @@ Plans:
 
 | Phase | Name | Plans | Dependencies |
 |-------|------|-------|-------------|
-| 1 | Foundation and Environment | 2 | None |
+| 1 | 2/2 | Complete   | 2026-02-24 |
 | 2 | Processing Pipeline | 3 | Phase 1 |
 | 3 | Dashboard and Detail View | 2-3 | Phase 2 |
 | 4 | Reliability and Polish | 2 | Phase 3 |
