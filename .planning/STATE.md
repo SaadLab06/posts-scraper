@@ -9,7 +9,7 @@
 
 - **Phase:** 1 of 4 — foundation-and-environment (complete)
 - **Plan:** 2 of 2 complete (01-02-SUMMARY.md created)
-- **Status:** Phase 1 done. Next: Phase 2 — API endpoints for job submission and status polling.
+- **Status:** Milestone complete
 
 ## Progress
 
