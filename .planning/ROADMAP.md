@@ -21,7 +21,7 @@
 **Plans:** 2 plans
 
 Plans:
-- [ ] 01-01-PLAN.md — Project scaffold, dependencies, config, SQLite database module, and data models
+- [x] 01-01-PLAN.md — Project scaffold, dependencies, config, SQLite database module, and data models
 - [ ] 01-02-PLAN.md — FastAPI app with lifespan startup checks, health endpoint, dependency verification
 
 **Success criteria:**

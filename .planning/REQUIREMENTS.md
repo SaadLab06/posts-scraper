@@ -54,7 +54,7 @@ The tool is successful when you can:
 - Full transcript copy button
 - Raw transcript shown below labeled sections (safety net)
 
-### FR-7: Persistence
+### FR-7: Persistence [COMPLETE - 01-01]
 - Store all reel data in SQLite
 - Persist across sessions and server restarts
 - Track processing status state machine: `queued → downloading → transcribing → analyzing → done | failed`
