@@ -34,24 +34,34 @@ Turning competitors' reel videos into structured, study-able scripts — broken 
 
 ## Context
 
-- **Scraping approach**: User pastes direct reel URLs. No need to crawl profiles or fight Instagram's bot detection. Libraries like `yt-dlp` or `instaloader` can download from direct URLs.
-- **Transcription**: OpenAI Whisper (https://github.com/openai/whisper) — runs locally, no API costs. Handles multiple languages.
-- **Script breakdown**: An LLM (or rule-based NLP) analyzes the transcript to identify hook (attention-grabbing opening), middle (value/content), and CTA (call to action / closing).
-- **Local stack**: Runs on Windows 11. Python likely needed for Whisper. Dashboard can be a web app served locally.
+- **Scraping approach**: User pastes direct reel URLs. yt-dlp downloads with Brave browser cookies for Instagram auth.
+- **Transcription**: faster-whisper (CTranslate2 backend) — 4x faster than openai/whisper, NVIDIA GPU available for medium/large models.
+- **Script breakdown**: Ollama with local LLM (e.g. llama3.2:3b) — fully local, no API costs.
+- **Frontend**: Jinja2 + HTMX — no build step, no npm. HTMX handles live status polling.
+- **Local stack**: FastAPI + Uvicorn on Windows 11 with NVIDIA GPU. SQLite for persistence.
+- **Audio files**: Deleted after transcription to save disk space.
 
 ## Constraints
 
-- **Transcription**: Must use OpenAI Whisper (github.com/openai/whisper) — user's explicit choice
-- **Runtime**: Local only — must run on user's Windows 11 machine
-- **Instagram access**: URL-based download only — no API keys, no login required if possible
+- **Transcription**: Must use Whisper-based transcription (faster-whisper) — user's explicit choice
+- **Runtime**: Local only — must run on user's Windows 11 machine with NVIDIA GPU
+- **Instagram access**: URL-based download only via yt-dlp with Brave browser cookies
+- **LLM**: Local only via Ollama — no external API keys
+- **Storage**: Audio files deleted after transcription; only transcripts and analysis persisted
 
 ## Key Decisions
 
 | Decision | Rationale | Outcome |
 |----------|-----------|---------|
-| Whisper for transcription | User's explicit choice — local, free, high quality | — Pending |
-| URL paste instead of username scraping | Avoids Instagram anti-bot complexity, user is okay with this | — Pending |
-| Local-only deployment | User's preference for now, simplifies architecture | — Pending |
+| faster-whisper over openai/whisper | 4x faster on CPU, avoids PyTorch/CUDA conflicts, same accuracy | Confirmed |
+| Ollama over OpenAI API | User prefers fully local, no API key needed | Confirmed |
+| NVIDIA GPU available | Enables medium/large Whisper models for better accuracy | Confirmed |
+| Brave browser for Instagram cookies | User's primary browser with active Instagram session | Confirmed |
+| Delete audio after transcription | Save disk space, user preference | Confirmed |
+| URL paste instead of username scraping | Avoids Instagram anti-bot complexity | Confirmed |
+| Local-only deployment | User's preference for now, simplifies architecture | Confirmed |
+| FastAPI + Jinja2 + HTMX | No build step, async-native, BackgroundTasks built-in | Research consensus |
+| SQLite (raw sqlite3) | Simple schema, single-user, zero-config | Research consensus |
 
 ---
-*Last updated: 2025-02-24 after initialization*
+*Last updated: 2026-02-24 after research*
