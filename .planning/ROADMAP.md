@@ -18,9 +18,11 @@
 
 **Requirements covered:** NFR-1 (startup checks), FR-7 (SQLite schema)
 
-**Plans (estimated: 2-3):**
-- Project scaffold (app structure, venv, requirements.txt, FFmpeg)
-- FastAPI app with health endpoint + SQLite schema + startup checks
+**Plans:** 2 plans
+
+Plans:
+- [ ] 01-01-PLAN.md — Project scaffold, dependencies, config, SQLite database module, and data models
+- [ ] 01-02-PLAN.md — FastAPI app with lifespan startup checks, health endpoint, dependency verification
 
 **Success criteria:**
 - [ ] `python -m app.main` starts server without errors
@@ -101,7 +103,7 @@
 
 | Phase | Name | Plans | Dependencies |
 |-------|------|-------|-------------|
-| 1 | Foundation and Environment | 2-3 | None |
+| 1 | Foundation and Environment | 2 | None |
 | 2 | Processing Pipeline | 3 | Phase 1 |
 | 3 | Dashboard and Detail View | 2-3 | Phase 2 |
 | 4 | Reliability and Polish | 2 | Phase 3 |
