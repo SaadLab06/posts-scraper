@@ -1,0 +1,6 @@
+fastapi[standard]
+aiosqlite
+faster-whisper
+ollama
+yt-dlp
+python-dotenv
