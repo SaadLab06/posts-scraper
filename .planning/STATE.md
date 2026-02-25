@@ -3,17 +3,17 @@
 ## Project Reference
 
 **Core value:** Reverse-engineer competitors' reel scripts (hook/middle/CTA) to write your own.
-**Current focus:** Phase 2 — processing pipeline. Plan 02 (transcriber + analyzer) complete.
+**Current focus:** Phase 2 — processing pipeline. All 3 plans complete.
 
 ## Current Position
 
-- **Phase:** 2 of 4 — processing-pipeline (in progress)
-- **Plan:** 2 of 3 complete (02-02-SUMMARY.md created)
-- **Status:** In progress
+- **Phase:** 2 of 4 — processing-pipeline (complete)
+- **Plan:** 3 of 3 complete (02-03-SUMMARY.md created)
+- **Status:** Phase 2 complete
 
 ## Progress
 
-`[████░░░░░░] 40%`
+`[██████░░░░] 60%`
 
 ## Recent Decisions
 
@@ -37,6 +37,9 @@
 | Cross-validation requires verbatim substring match for each section | 2026-02-25 | Rejects paraphrased LLM output |
 | Retry-once-then-partial for Ollama validation failure | 2026-02-25 | Graceful degradation; stores raw transcript on second failure |
 | OLLAMA_MODEL=gemma2:9b in .env | 2026-02-25 | Locked Gemma 2 9B decision from CONTEXT.md |
+| get_db() called directly in background tasks (not FastAPI DI) | 2026-02-25 | Plain async fn; module-level _db is safe to call from BackgroundTasks |
+| _ALLOWED_KWARGS frozenset guards dynamic SQL column names | 2026-02-25 | Prevents arbitrary column names in UPDATE SET clause |
+| DB commit before background_tasks.add_task | 2026-02-25 | Row must exist before pipeline tries to UPDATE it |
 
 ## Pending Todos
 
@@ -45,10 +48,10 @@
 ## Blockers/Concerns
 
 - Ollama must be running with `ollama serve` + `ollama pull gemma2:9b` before end-to-end pipeline testing
-- Plan 02-03 (pipeline runner) needed to wire transcriber + analyzer into full pipeline
+- Brave browser must have an active Instagram session for yt-dlp cookie auth
 
 ## Session Continuity
 
 Last session: 2026-02-25
-Stopped at: Completed 02-02-PLAN.md — transcriber and analyzer modules for processing pipeline
-Resume file: .planning/phases/02-processing-pipeline/02-03-PLAN.md (Plan 03 — pipeline runner)
+Stopped at: Completed 02-03-PLAN.md — pipeline runner and reels API endpoints (Phase 2 complete)
+Resume file: Next phase plan (Phase 3 if exists)

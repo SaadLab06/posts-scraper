@@ -10,7 +10,7 @@ The tool is successful when you can:
 
 ## Functional Requirements
 
-### FR-1: URL Input and Processing
+### FR-1: URL Input and Processing [COMPLETE - 02-03]
 - Accept one or more Instagram reel URLs via a text input
 - Validate URL format (must be Instagram reel URL)
 - Normalize URL variants (`/p/`, `/reel/`, `/reels/`)
@@ -74,7 +74,7 @@ The tool is successful when you can:
 - Dashboard: responsive during background processing (non-blocking)
 - Polling: 3-second intervals, no WebSocket complexity
 
-### NFR-3: Error Handling
+### NFR-3: Error Handling [COMPLETE - 02-03]
 - Per-stage error catching in pipeline
 - Human-readable error messages (not stack traces)
 - "Instagram login required" detection → prompt user to refresh browser session

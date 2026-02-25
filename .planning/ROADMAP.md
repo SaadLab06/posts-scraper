@@ -41,20 +41,20 @@ Plans:
 
 **Requirements covered:** FR-1, FR-2, FR-3, FR-4, FR-7, NFR-3
 
-**Plans:** 2/3 plans complete
+**Plans:** 3/3 plans complete
 
 Plans:
 - [x] 02-01-PLAN.md — Downloader module (URL validation, yt-dlp + Brave cookies, error classification)
 - [x] 02-02-PLAN.md — Transcriber + Analyzer modules (faster-whisper + hallucination guard, Ollama + cross-validation)
-- [ ] 02-03-PLAN.md — Pipeline runner + API endpoints (semaphore orchestrator, POST/GET /reels, wire into FastAPI)
+- [x] 02-03-PLAN.md — Pipeline runner + API endpoints (semaphore orchestrator, POST/GET /reels, wire into FastAPI)
 
 **Success criteria:**
-- [ ] `POST /reels` with Instagram URL triggers full pipeline
-- [ ] Audio downloaded, transcribed, analyzed, result in SQLite
-- [ ] Audio file deleted after transcription
-- [ ] Status updates visible in DB at each stage
-- [ ] Failed downloads show human-readable error
-- [ ] Whisper hallucination guard catches silent/music-only audio
+- [x] `POST /reels` with Instagram URL triggers full pipeline
+- [x] Audio downloaded, transcribed, analyzed, result in SQLite
+- [x] Audio file deleted after transcription
+- [x] Status updates visible in DB at each stage
+- [x] Failed downloads show human-readable error
+- [x] Whisper hallucination guard catches silent/music-only audio
 
 ---
 
@@ -103,12 +103,12 @@ Plans:
 
 ## Phase Summary
 
-| Phase | Name | Plans | Dependencies |
-|-------|------|-------|-------------|
-| 1 | 2/2 | Complete   | 2026-02-24 |
-| 2 | Processing Pipeline | 3 | Phase 1 |
-| 3 | Dashboard and Detail View | 2-3 | Phase 2 |
-| 4 | Reliability and Polish | 2 | Phase 3 |
+| Phase | Name | Plans | Status |
+|-------|------|-------|--------|
+| 1 | Foundation and Environment | 2/2 | Complete (2026-02-24) |
+| 2 | Processing Pipeline | 3/3 | Complete (2026-02-25) |
+| 3 | Dashboard and Detail View | 0/2-3 | Not started |
+| 4 | Reliability and Polish | 0/2 | Not started |
 
 **Total estimated plans:** 9-12
 
