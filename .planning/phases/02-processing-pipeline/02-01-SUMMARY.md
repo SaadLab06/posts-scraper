@@ -75,7 +75,7 @@ Each task was committed atomically:
 
 1. **Task 1: Create pipeline package and URL validation** - `f5387c1` (feat)
 
-**Plan metadata:** _(docs commit to follow)_
+**Plan metadata:** `0072529` (docs: complete downloader module plan)
 
 ## Files Created/Modified
 - `app/pipeline/__init__.py` - Package marker (empty)
@@ -104,6 +104,14 @@ None - no external service configuration required for this plan. Brave browser c
 - Ready for Phase 2 Plan 2: transcriber module (faster-whisper integration)
 - Ready for Phase 2 Plan 3: analyzer module (Ollama/Gemma 2 integration)
 - Runner/orchestrator will call `download_audio()` as first stage, catching `DownloadError` for status updates
+
+## Self-Check: PASSED
+
+- FOUND: `app/pipeline/__init__.py`
+- FOUND: `app/pipeline/downloader.py`
+- FOUND: `.planning/phases/02-processing-pipeline/02-01-SUMMARY.md`
+- FOUND: task commit `f5387c1`
+- FOUND: docs commit `0072529`
 
 ---
 *Phase: 02-processing-pipeline*
