@@ -3,17 +3,17 @@
 ## Project Reference
 
 **Core value:** Reverse-engineer competitors' reel scripts (hook/middle/CTA) to write your own.
-**Current focus:** Phase 1 complete (both plans done). Ready for Phase 2 — API endpoints.
+**Current focus:** Phase 2 — processing pipeline. Plan 02 (transcriber + analyzer) complete.
 
 ## Current Position
 
-- **Phase:** 1 of 4 — foundation-and-environment (complete)
-- **Plan:** 2 of 2 complete (01-02-SUMMARY.md created)
-- **Status:** Milestone complete
+- **Phase:** 2 of 4 — processing-pipeline (in progress)
+- **Plan:** 2 of 3 complete (02-02-SUMMARY.md created)
+- **Status:** In progress
 
 ## Progress
 
-`[██░░░░░░░░] 20%`
+`[████░░░░░░] 40%`
 
 ## Recent Decisions
 
@@ -30,6 +30,13 @@
 | sys.exit(1) with FATAL print for critical dep failures | 2026-02-24 | Fail-fast per NFR-1, clear operator UX |
 | CUDA check non-fatal, whisper falls back to cpu/int8 | 2026-02-24 | Server still runs without GPU |
 | whisper_model cached at module level in health.py | 2026-02-24 | Phase 2 reuses loaded model at zero cost |
+| faster-whisper generator consumed immediately with list(segments) | 2026-02-25 | Avoids lazy evaluation pitfall inside asyncio.to_thread |
+| Hallucination threshold >300 WPM triggers transcript discard | 2026-02-25 | Normal speech 100-180 WPM; >300 is hallucination |
+| No-speech threshold <5 WPM over >5s marks reel as no-speech done | 2026-02-25 | Music/silence detection without external classifier |
+| Short reels (<20 words) skip Ollama, label full transcript as Hook | 2026-02-25 | LLM breakdown meaningless for very short reels |
+| Cross-validation requires verbatim substring match for each section | 2026-02-25 | Rejects paraphrased LLM output |
+| Retry-once-then-partial for Ollama validation failure | 2026-02-25 | Graceful degradation; stores raw transcript on second failure |
+| OLLAMA_MODEL=gemma2:9b in .env | 2026-02-25 | Locked Gemma 2 9B decision from CONTEXT.md |
 
 ## Pending Todos
 
@@ -37,10 +44,11 @@
 
 ## Blockers/Concerns
 
-- Ollama not yet installed on this machine — server will exit with FATAL message until `ollama serve` + `ollama pull llama3.2`
+- Ollama must be running with `ollama serve` + `ollama pull gemma2:9b` before end-to-end pipeline testing
+- Plan 02-03 (pipeline runner) needed to wire transcriber + analyzer into full pipeline
 
 ## Session Continuity
 
-Last session: 2026-02-24
-Stopped at: Completed 01-02-PLAN.md — FastAPI app with lifespan startup checks and /health endpoint
-Resume file: .planning/phases/02-api-endpoints/ (Phase 2, when ready)
+Last session: 2026-02-25
+Stopped at: Completed 02-02-PLAN.md — transcriber and analyzer modules for processing pipeline
+Resume file: .planning/phases/02-processing-pipeline/02-03-PLAN.md (Plan 03 — pipeline runner)

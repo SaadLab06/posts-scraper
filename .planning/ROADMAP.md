@@ -45,7 +45,7 @@ Plans:
 
 Plans:
 - [ ] 02-01-PLAN.md — Downloader module (URL validation, yt-dlp + Brave cookies, error classification)
-- [ ] 02-02-PLAN.md — Transcriber + Analyzer modules (faster-whisper + hallucination guard, Ollama + cross-validation)
+- [x] 02-02-PLAN.md — Transcriber + Analyzer modules (faster-whisper + hallucination guard, Ollama + cross-validation)
 - [ ] 02-03-PLAN.md — Pipeline runner + API endpoints (semaphore orchestrator, POST/GET /reels, wire into FastAPI)
 
 **Success criteria:**

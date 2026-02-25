@@ -24,7 +24,7 @@ The tool is successful when you can:
 - Handle rate-limiting with retry logic (3 retries, exponential backoff)
 - Delete audio file after successful transcription
 
-### FR-3: Audio Transcription
+### FR-3: Audio Transcription [COMPLETE - 02-02]
 - Transcribe audio using faster-whisper (CTranslate2 backend)
 - Use NVIDIA GPU acceleration (CUDA)
 - Default to `medium` model (GPU available)
@@ -33,7 +33,7 @@ The tool is successful when you can:
 - Validate transcription output (word count vs duration)
 - Set `condition_on_previous_text=False` to reduce hallucinations
 
-### FR-4: Script Breakdown
+### FR-4: Script Breakdown [COMPLETE - 02-02]
 - Analyze transcript using Ollama local LLM
 - Break into labeled sections: Hook, Middle, CTA
 - Use structured JSON output
