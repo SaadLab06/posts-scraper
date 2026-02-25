@@ -18,6 +18,7 @@ from app.health import (
     router as health_router,
 )
 from app.config import OLLAMA_MODEL, WHISPER_MODEL, WHISPER_DEVICE, WHISPER_COMPUTE_TYPE
+from app.routers.reels import router as reels_router
 
 logging.basicConfig(
     level=logging.INFO,
@@ -77,6 +78,7 @@ app = FastAPI(
 
 # Include routers
 app.include_router(health_router)
+app.include_router(reels_router)
 
 
 @app.get("/")
